@@ -1,6 +1,6 @@
 Nombre de la tarea: ft_putstr
 Archivos esperados: ft_putstr.c
-Funciones permitidas: escribir
+Funciones permitidas: write
 -------------------------------------------------- ------------------------------
 
 Escriba una función que muestre una cadena en la salida estándar.
@@ -10,4 +10,4 @@ personaje.
 
 Su función debe declararse de la siguiente manera:
 
-void ft_putstr(char *cadena);
+void ft_putstr(char *str);
