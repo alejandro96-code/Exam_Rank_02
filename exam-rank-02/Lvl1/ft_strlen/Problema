@@ -7,4 +7,4 @@ Escribe una función que devuelva la longitud de una cadena.
 
 Su función debe declararse de la siguiente manera:
 
-int ft_strlen(char *cadena);
+int ft_strlen(char *str);

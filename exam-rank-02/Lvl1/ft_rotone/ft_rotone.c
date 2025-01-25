@@ -12,40 +12,33 @@
 
 #include <unistd.h>
 
-void ft_putchar(char c)
+int main (int argc, char **argv )
 {
-	write(1, &c, 1);	
+    int cont = 0;
+    if(argc == 2)
+    {
+        while(argv[1][cont])
+        {
+            if(argv[1][cont] > 'a' && argv[1][cont] < 'y')
+            {
+                argv[1][cont] = argv[1][cont] + 1;
+            }
+            else if(argv[1][cont] > 'A' && argv[1][cont] < 'Y')
+            {
+                argv[1][cont] = argv[1][cont] + 1;
+            }
+            else if(argv[1][cont] == 'z')
+            {
+                argv[1][cont] = argv[1][cont] - 25;
+            }
+            else if(argv[1][cont] == 'Z')
+            {
+                argv[1][cont] = argv[1][cont] - 25;
+            }
+            write(1, &argv[1][cont], 1);
+            cont++;
+        }
+        write(1, "\n", 1);
+    }
+    return (0);
 }
-int ft_rotone(char *c)
-{
-	int cont;
-	
-	cont = 0;
-	while(*c)
-	{
-		if(*c >= 'A' && *c <= 'Y' || *c >= 'a' && *c <= 'y')
-		{
-			ft_putchar(*c +1);
-		}
-		else if(*c == 'Z' || *c == 'z')
-		{
-			ft_putchar(*c - 25);
-		}
-		else
-		{
-			ft_putchar(*c);
-		}
-		++c;
-	}
-}
-
-int main (int argc, char **argv)
-{
-	if(argc == 2)
-	{
-		ft_rotone(argv[1]);
-	}
-	ft_putchar('\n');
-	return (0);
-}
-

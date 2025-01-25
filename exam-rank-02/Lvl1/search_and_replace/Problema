@@ -1,6 +1,6 @@
 Nombre de la tarea: buscar_y_reemplazar
 Archivos esperados: search_and_replace.c
-Funciones permitidas: escribir, salir
+Funciones permitidas: write, close
 -------------------------------------------------- ------------------------------
 
 Escribe un programa llamado search_and_replace que tome 3 argumentos, el primero

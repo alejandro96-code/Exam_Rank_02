@@ -1,6 +1,6 @@
 Nombre de la tarea: rev_print
 Archivos esperados: rev_print.c
-Funciones permitidas: escribir
+Funciones permitidas: write
 -------------------------------------------------- ---------------------
 
 Escriba una función que tome una cadena y muestre la cadena al revés
@@ -12,7 +12,7 @@ Debes devolver la cadena pasada como parámetro.
 
 Su función debe declararse de la siguiente manera:
 
-char *rev_print(char *cadena);
+char *rev_print(char *str);
 
 Ejemplos:
 

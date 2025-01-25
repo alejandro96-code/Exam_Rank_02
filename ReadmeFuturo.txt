@@ -11,6 +11,9 @@ en las funciones no. Mucahs veces en las fucniones de dicen como se debe declara
 
 Ejemplo de ejercicios con de funciones que han entrado:
 void ft_putstr(char *str);
+char *ft_strcpy(char *s1, char *s2);
+int ft_strlen(char *str);
+void ft_swap(int *a, int *b)
 
 
 Tabla de codigo ASCCI:
