@@ -1,0 +1,13 @@
+Nombre de la tarea: buscar_y_reemplazar
+Archivos esperados: search_and_replace.c
+Funciones permitidas: escribir, salir
+-------------------------------------------------- ------------------------------
+
+Escribe un programa llamado search_and_replace que tome 3 argumentos, el primero
+argumentos es una cadena en la que se reemplaza una letra (segundo argumento) por
+otro (tercer argumento).
+
+Si el número de argumentos no es 3, simplemente muestre una nueva línea.
+
+Si el segundo argumento no está contenido en el primero (la cadena)
+luego el programa simplemente reescribe la cadena seguida de una nueva línea.

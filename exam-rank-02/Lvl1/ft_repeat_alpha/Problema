@@ -1,0 +1,14 @@
+Nombre de la tarea: repetir_alfa
+Archivos esperados: repetir_alpha.c
+Funciones permitidas: escribir
+-------------------------------------------------- ------------------------------
+
+Escribe un programa llamado repetir_alfa que tome una cadena y la muestre
+repitiendo cada carácter alfabético tantas veces como su índice alfabético,
+seguido de una nueva línea.
+
+'a' se convierte en 'a', 'b' se convierte en 'bb', 'e' se convierte en 'eeeee', etc...
+
+El caso permanece sin cambios.
+
+Si el número de argumentos no es 1, simplemente muestre una nueva línea.

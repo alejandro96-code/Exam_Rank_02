@@ -1,0 +1,17 @@
+Nombre de la tarea: alpha_mirror
+Archivos esperados: alpha_mirror.c
+Funciones permitidas: write
+-------------------------------------------------- ------------------------------
+
+Escriba un programa llamado alpha_mirror que tome una cadena y muestre esta cadena
+después de reemplazar cada carácter alfabético por el carácter alfabético opuesto
+carácter, seguido de una nueva línea.
+ 
+'a' se convierte en 'z', 'Z' se convierte en 'A'
+'d' se convierte en 'w', 'M' se convierte en 'N'
+ 
+etcétera.
+ 
+El caso no cambia.
+ 
+Si el número de argumentos no es 1, muestra solo una nueva línea.

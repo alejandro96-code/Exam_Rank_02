@@ -1,0 +1,12 @@
+Nombre de la tarea: ft_strcpy
+Archivos esperados: ft_strcpy.c
+Funciones permitidas:
+-------------------------------------------------- ------------------------------
+
+Reproduce el comportamiento de la función strcpy (man strcpy).
+Su función debe declararse de la siguiente manera.
+
+char *ft_strcpy(char *s1, char *s2);
+
+(SABIAS QUE....)
+La función ft_strcpy copia el contenido de la cadena s2 en la cadena s1 hasta que encuentra el carácter nulo '\0', que marca el final de la cadena en C.

@@ -1,0 +1,13 @@
+Nombre de la tarea: ft_atoi
+Archivos esperados: ft_atoi.c
+Funciones permitidas: Ninguna
+-------------------------------------------------- ------------------------------
+
+Escriba una función que convierta el argumento de cadena str en un número entero (escriba int)
+y lo devuelve.
+
+Funciona de manera muy similar a la función estándar atoi(const char *str), consulte al hombre.
+
+Su función debe declararse de la siguiente manera:
+
+int ft_atoi(const char *cadena);

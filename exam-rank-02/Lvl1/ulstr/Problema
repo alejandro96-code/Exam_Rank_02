@@ -1,0 +1,11 @@
+Nombre de la tarea: ulstr
+Archivos esperados: ulstr.c
+Funciones permitidas: write
+-------------------------------------------------- ------------------------------
+
+Escriba un programa que tome una cadena e invierta el caso de todas sus letras.
+Otros caracteres permanecen sin cambios.
+
+Debe mostrar el resultado seguido de un '\n'.
+
+Si el número de argumentos no es 1, el programa muestra '\n'.

@@ -1,0 +1,12 @@
+Nombre de la tarea: ft_strrev
+Archivos esperados: ft_strrev.c
+Funciones permitidas:
+-------------------------------------------------- ------------------------------
+
+Escribe una función que invierta (en el lugar) una cadena.
+
+Debe devolver su parámetro.
+
+Su función debe declararse de la siguiente manera:
+
+char *ft_strrev(char *str);

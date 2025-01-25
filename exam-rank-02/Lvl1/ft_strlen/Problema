@@ -1,0 +1,10 @@
+Nombre de la tarea: ft_strlen
+Archivos esperados: ft_strlen.c
+Funciones permitidas:
+-------------------------------------------------- ------------------------------
+
+Escribe una función que devuelva la longitud de una cadena.
+
+Su función debe declararse de la siguiente manera:
+
+int ft_strlen(char *cadena);

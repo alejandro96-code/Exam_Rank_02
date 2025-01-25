@@ -1,0 +1,11 @@
+Nombre de la tarea: ft_swap
+Archivos esperados: ft_swap.c
+Funciones permitidas:
+-------------------------------------------------- ------------------------------
+
+Escriba una función que intercambie el contenido de dos números enteros cuyas direcciones
+se pasan como parámetros.
+
+Su función debe declararse de la siguiente manera:
+
+vacío ft_swap(int *a, int *b);

@@ -1,0 +1,20 @@
+Nombre de la asignación: bits_inversos
+Archivos esperados: reverse_bits.c
+Funciones permitidas:
+-------------------------------------------------- ------------------------------
+
+Escribe una función que tome un byte, lo invierta, poco a poco (como la
+ejemplo) y devuelve el resultado.
+
+Su función debe declararse de la siguiente manera:
+
+bits_inversos de caracteres sin firmar (octeto de caracteres sin firmar);
+
+Ejemplo:
+
+  1 byte
+_____________
+ 0100 0001
+     ||
+     \/
+ 1000 0010

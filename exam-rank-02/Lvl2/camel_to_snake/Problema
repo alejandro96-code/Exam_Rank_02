@@ -1,0 +1,21 @@
+Assignment name  : camel_to_snake
+Expected files   : camel_to_snake.c
+Allowed functions: malloc, free, realloc, write
+-------------------------------------------------- ------------------------------
+
+Escribe un programa que tome una sola cadena en formato lowerCamelCase
+y lo convierte en una cadena en formato Snake_case.
+
+Una cadena lowerCamelCase es una cadena donde cada palabra comienza con una letra mayúscula
+excepto el primero.
+
+Una cadena Snake_case es una cadena donde cada palabra está en minúsculas, separada por
+un guión bajo "_".
+
+Ejemplos:
+$>./camel_to_snake "hereIsACamelCaseWord"
+here_is_a_camel_case_word
+$>./camel_to_snake "holaMundo" | gato -e
+hola_mundo$
+$>./camel_to_snake | gato -e
+$

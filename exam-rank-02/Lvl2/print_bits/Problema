@@ -1,0 +1,13 @@
+Nombre de la tarea: print_bits
+Archivos esperados: print_bits.c
+Funciones permitidas: escribir
+-------------------------------------------------- ------------------------------
+
+Escribe una función que tome un byte y lo imprima en binario SIN UNA NUEVA LÍNEA
+AL FINAL.
+
+Su función debe declararse de la siguiente manera:
+
+void print_bits (octeto de caracteres sin firmar);
+
+Ejemplo, si pasa 2 a print_bits, imprimirá "00000010"
