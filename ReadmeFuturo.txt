@@ -48,7 +48,7 @@ A continuacion te dejo las librerias que debes usar y cuales son las funciones m
 para usar funciones como --> write
 
 #include <stdio.h>
-para usar funcion como --> printf
+para usar funcion como --> printf, size_t
 
 
 Funciones:
