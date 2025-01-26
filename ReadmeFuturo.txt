@@ -7,11 +7,20 @@ y cuando te piden una funcion. En los programas es necesario un main, en cambio,
 en las funciones no. Mucahs veces en las fucniones de dicen como se debe declarar.
 
 Ejemplo de ejercicios con de funciones que han entrado:
-void ft_putstr(char *str);
-char *ft_strcpy(char *s1, char *s2);
-int ft_strlen(char *str);
-void ft_swap(int *a, int *b);
-int ft_atoi(const char *cadena);
+
+Lvl 1: void ft_putstr(char *str);
+Lvl 1: char *ft_strcpy(char *s1, char *s2);
+Lvl 1: int ft_strlen(char *str);
+Lvl 1: void ft_swap(int *a, int *b);
+
+Lvl 2: int ft_atoi(const char *cadena);
+Lvl 2: int ft_strcmp(char *s1, char *s2);
+Lvl 2: size_t	ft_strcspn(const char *s, const char *reject);
+Lvl 2: char *ft_strdup(char *src);
+Lvl 2: int ft_strcmp(char *s1, char *s2);
+Lvl 2: char *ft_strpbrk(const char *s1, const char *s2);
+Lvl 2: char *ft_strrev(char *str);
+Lvl 2: size_t ft_strspn(const char *s, const char *aceptar);
 
 
 Tabla de codigo ASCCI:
