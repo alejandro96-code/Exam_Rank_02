@@ -1,6 +1,3 @@
-
-
-
 Informacion Imprescindible para aprobar el exam rank02
 
 Leer:
@@ -13,7 +10,8 @@ Ejemplo de ejercicios con de funciones que han entrado:
 void ft_putstr(char *str);
 char *ft_strcpy(char *s1, char *s2);
 int ft_strlen(char *str);
-void ft_swap(int *a, int *b)
+void ft_swap(int *a, int *b);
+int ft_atoi(const char *cadena);
 
 
 Tabla de codigo ASCCI:
@@ -40,6 +38,9 @@ A continuacion te dejo las librerias que debes usar y cuales son las funciones m
 #Include <unistd.h>
 para usar funciones como --> write
 
+#include <stdio.h>
+para usar funcion como --> printf
+
 
 Funciones:
 
@@ -59,3 +60,43 @@ int ft_write_number(int number)
     }
     write (1, &str[number % 10], 1); 
 }
+
+Consejo para funciones que modifican cadenas usando otros caracteres del abecedario:
+
+En el lvl1 y lvl2 hay varios ejercicios que te indican uqe tienes
+que modificar una cadena y colocarle otra letra del abecedario (la que te indican ellos)
+los Ejercicios son muy parecidos excepto la parte del codigo de que indica
+la modificacion del caracter. Dejo varios ejemplos:
+
+
+Lvl 1 rot13
+('z' se convierte en 'm', 'y' se convierte en 'l')
+argv[1][cont] = (argv[1][cont] - 'a' + 13) % 26 + 'a';
+
+Lvl 1 rotone 
+argv[1][cont] = argv[1][cont] + 1 (de la a a la y);
+argv[1][cont] = argv[1][cont] -25 (de la z a la a);
+
+Lvl 1 ulstr
+(trasformar de mayusculas a minusculas)
+argv[1][cont] = argv[1][cont] + 32 (de mayus a minus)
+argv[1][cont] = argv[1][cont] - 32 (de minus a mayus)
+
+Lvl 2 alpha_mirror
+('a' se convierte en 'z', 'Z' se convierte en 'A')
+argv[1][cont] = ('a' + 'z') - argv[1][cont];
+
+Lvl 2 camel_to_snake
+(cuando encuentre una mayuscula que la trasforme y pinte una _ antes)
+argv[1][cont] = argv[1][cont] - 32;
+write(1, "_", 1);
+
+
+Ejercicios dobles:
+Es posible que tengas mala suerte y te toque alguno de estos ejercicios.
+Los ejercicios no son complicados, es problema es que se tienen que realizar
+algunas funciones extras que pueden estas en los ejercicios simples. Te dejo
+algunos ejemplos:
+
+Lvl2 Do_op En este ejercicio tendras que hacer "do_op" y "ft_atoi"
+

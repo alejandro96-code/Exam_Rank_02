@@ -9,9 +9,7 @@ carácter, seguido de una nueva línea.
  
 'a' se convierte en 'z', 'Z' se convierte en 'A'
 'd' se convierte en 'w', 'M' se convierte en 'N'
- 
 etcétera.
  
 El caso no cambia.
- 
 Si el número de argumentos no es 1, muestra solo una nueva línea.

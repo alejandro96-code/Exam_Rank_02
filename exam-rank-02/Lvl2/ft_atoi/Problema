@@ -10,4 +10,4 @@ Funciona de manera muy similar a la función estándar atoi(const char *str), co
 
 Su función debe declararse de la siguiente manera:
 
-int ft_atoi(const char *cadena);
+int ft_atoi(const char *str);
