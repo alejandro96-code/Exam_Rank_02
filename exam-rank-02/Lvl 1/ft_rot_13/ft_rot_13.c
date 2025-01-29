@@ -27,7 +27,7 @@ int ft_rot_13(int argc, char **argv)
 			}
 			if(argv[1][cont] >= 'A' && argv[1][cont] <= 'Z')
 			{
-				argv[1][cont] = (argv[1][cont] + 'A' + 13) % 26 + 'A';
+				argv[1][cont] = (argv[1][cont] - 'A' + 13) % 26 + 'A';
 			}
 			write(1, argv[1][cont], 1);
 			cont++;
