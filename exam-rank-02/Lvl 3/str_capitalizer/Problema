@@ -3,16 +3,16 @@ Expected files   : str_capitalizer.c
 Allowed functions: write
 --------------------------------------------------------------------------------
 
-Write a program that takes one or several strings and, for each argument,
-capitalizes the first character of each word (If it's a letter, obviously),
-puts the rest in lowercase, and displays the result on the standard output,
-followed by a \n.
+Escriba un programa que tome una o varias cadenas y, para cada argumento,
+ponga en mayúscula el primer carácter de cada palabra (si es una letra, obviamente),
+ponga el resto en minúscula y muestre el resultado en la salida estándar,
+seguido de un \n.
 
-A "word" is defined as a part of a string delimited either by spaces/tabs, or
-by the start/end of the string. If a word only has one letter, it must be
-capitalized.
+Una "palabra" se define como una parte de una cadena delimitada por espacios/tabuladores o
+por el inicio/fin de la cadena. Si una palabra solo tiene una letra, debe estar
+en mayúscula.
 
-If there are no arguments, the progam must display \n.
+Si no hay argumentos, el programa debe mostrar \n.
 
 Example:
 

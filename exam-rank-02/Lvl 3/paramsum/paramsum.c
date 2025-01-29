@@ -37,39 +37,3 @@ int	main(int argc, char **argv)
 	ft_putchar_fd((char)0x0a, STDOUT_FILENO);
 	return (EXIT_SUCCESS);
 }
-
-/*
-void	ft_small_putnbr(int n)
-{
-	(n < 0 ? ft_putchar('-') : 1);
-	n *= (n > 0 ? -1 : 1);
-	(n <= -10 ? ft_small_putnbr(-(n / 10)) : 1);
-	ft_putchar('0' - n % 10);
-}
-
-void	ft_small_putnbr(int nbr)
-{
-	char	digit_char;
-
-	if (nbr > 9)
-	{
-		ft_small_putnbr(nbr / 10);
-		ft_small_putnbr(nbr % 10);
-	}
-	else
-	{
-		digit_char = nbr + '0';
-		write(1, &digit_char, 1);
-	}
-}
-
-void	ft_small_putnbr(int n)
-{
-	char	digit;
-
-	if (n >= 10)
-		ft_small_putnbr(n / 10);
-	digit = (n % 10) + '0';
-	write(1, &digit, 1);
-}
-*/

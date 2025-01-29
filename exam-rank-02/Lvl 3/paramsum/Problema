@@ -3,15 +3,15 @@ Expected files   : paramsum.c
 Allowed functions: write
 --------------------------------------------------------------------------------
 
-Write a program that displays the number of arguments passed to it, followed by
-a newline.
+Escriba un programa que muestre la cantidad de argumentos que se le pasan, seguido de
+una nueva línea.
 
-If there are no arguments, just display a 0 followed by a newline.
+Si no hay argumentos, simplemente muestre un 0 seguido de una nueva línea.
 
 Example:
 
 $>./paramsum 1 2 3 5 7 24
-6
+6$
 $>./paramsum 6 12 24 | cat -e
 3$
 $>./paramsum | cat -e

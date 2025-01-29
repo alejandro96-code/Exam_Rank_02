@@ -3,15 +3,15 @@ Expected files   : fprime.c
 Allowed functions: printf, atoi
 --------------------------------------------------------------------------------
 
-Write a program that takes a positive int and displays its prime factors on the
-standard output, followed by a newline.
+Escriba un programa que tome un entero positivo y muestre sus factores primos en la
+salida estándar, seguido de una nueva línea.
 
-Factors must be displayed in ascending order and separated by '*', so that
-the expression in the output gives the right result.
+Los factores deben mostrarse en orden ascendente y separados por '*', de modo que
+la expresión en la salida brinde el resultado correcto.
 
-If the number of parameters is not 1, simply display a newline.
+Si el número de parámetros no es 1, simplemente muestre una nueva línea.
 
-The input, when there is one, will be valid.
+La entrada, cuando la haya, será válida.
 
 Examples:
 

@@ -3,10 +3,10 @@ Expected files   : print_hex.c
 Allowed functions: write
 --------------------------------------------------------------------------------
 
-Write a program that takes a positive (or zero) number expressed in base 10,
-and displays it in base 16 (lowercase letters) followed by a newline.
+Escriba un programa que tome un número positivo (o cero) expresado en base 10
+y lo muestre en base 16 (letras minúsculas) seguido de una nueva línea.
 
-If the number of parameters is not 1, the program displays a newline.
+Si el número de parámetros no es 1, el programa muestra una nueva línea.
 
 Examples:
 

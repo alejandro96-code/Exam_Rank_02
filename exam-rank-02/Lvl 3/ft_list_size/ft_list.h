@@ -13,7 +13,7 @@
 #ifndef FT_LIST_H
 # define FT_LIST_H
 
-# include <stddef.h> // NULL || (void *)0
+# include <stddef.h>
 
 typedef struct s_list
 {

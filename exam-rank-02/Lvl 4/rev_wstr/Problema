@@ -3,18 +3,17 @@ Expected files   : rev_wstr.c
 Allowed functions: write, malloc, free
 --------------------------------------------------------------------------------
 
-Write a program that takes a string as a parameter, and prints its words in
-reverse order.
+Escriba un programa que tome una cadena como parámetro e imprima sus palabras en
+orden inverso.
 
-A "word" is a part of the string bounded by spaces and/or tabs, or the
-begin/end of the string.
+Una "palabra" es una parte de la cadena delimitada por espacios y/o tabulaciones, o el
+inicio/final de la cadena.
 
-If the number of parameters is different from 1, the program will display
+Si el número de parámetros es diferente de 1, el programa mostrará
 '\n'.
 
-In the parameters that are going to be tested, there won't be any "additional"
-spaces (meaning that there won't be additionnal spaces at the beginning or at
-the end of the string, and words will always be separated by exactly one space).
+En los parámetros que se van a probar, no habrá ningún espacio "adicional" (es decir, no habrá espacios adicionales al principio o al
+final de la cadena, y las palabras siempre estarán separadas por exactamente un espacio).
 
 Examples:
 
