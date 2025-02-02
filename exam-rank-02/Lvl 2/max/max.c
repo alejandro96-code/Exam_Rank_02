@@ -16,8 +16,8 @@ int	max(int *tab, unsigned int len)
 {
 	static int	max;
 
-	if (len <= 0x0 || tab == NULL)
-		return (0x0);
+	if (len <= 0 || tab == NULL)
+		return (0);
 	len--;
 	max = tab[len];
 	while (len--)
