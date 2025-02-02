@@ -1,6 +1,6 @@
 Nombre de la tarea: última palabra
 Archivos esperados: last_word.c
-Funciones permitidas: escribir
+Funciones permitidas: write
 -------------------------------------------------- ------------------------------
 
 Escriba un programa que tome una cadena y muestre su última palabra seguida de \n.

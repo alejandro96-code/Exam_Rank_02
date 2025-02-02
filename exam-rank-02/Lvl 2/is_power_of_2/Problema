@@ -3,15 +3,10 @@ Archivos esperados: alpha_mirror.c
 Funciones permitidas: write
 -------------------------------------------------- ------------------------------
 
-Escriba un programa llamado alpha_mirror que tome una cadena y muestre esta cadena
-después de reemplazar cada carácter alfabético por el carácter alfabético opuesto
-carácter, seguido de una nueva línea.
- 
-'a' se convierte en 'z', 'Z' se convierte en 'A'
-'d' se convierte en 'w', 'M' se convierte en 'N'
- 
-etcétera.
- 
-El caso no cambia.
- 
-Si el número de argumentos no es 1, muestra solo una nueva línea.
+Escribe una función que determine si un número dado es una potencia de 2.
+
+Esta función devuelve 1 si el número dado es una potencia de 2; en caso contrario, devuelve 0.
+
+Su función debe declararse de la siguiente manera:
+
+int	    is_power_of_2(unsigned int n)
