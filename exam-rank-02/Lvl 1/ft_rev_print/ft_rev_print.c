@@ -18,16 +18,10 @@ char *rev_print(char *str)
 	
 	cont = 0;
 	while (str[cont])
-	{
 		cont++;
-	}
 	while(--cont >= 0)
-	{
 		write(1, &str[cont], 1);
-	}
 	write(1, "\n", 1);
-	return (str);
-
 }
 
 

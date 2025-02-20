@@ -8,7 +8,7 @@ ejemplo) y devuelve el resultado.
 
 Su función debe declararse de la siguiente manera:
 
-bits_inversos de caracteres sin firmar (octeto de caracteres sin firmar);
+unsigned char reverse_bits(unsigned char octet);
 
 Ejemplo:
 

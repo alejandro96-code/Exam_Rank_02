@@ -6,8 +6,8 @@ Allowed functions: write
 Escriba un programa que imprima los números del 1 al 100, cada uno separado por un
 nueva línea.
 
-Si el número es múltiplo de 3, en su lugar imprime 'fizz'.
+Si el número es múltiplo de 4, en su lugar imprime 'fizz'.
 
-Si el número es múltiplo de 5, en su lugar imprime "buzz".
+Si el número es múltiplo de 7, en su lugar imprime "buzz".
 
-Si el número es múltiplo de 3 y múltiplo de 5, en su lugar imprime 'fizzbuzz'.
+Si el número es múltiplo de 4 y múltiplo de 7, en su lugar imprime 'fizzbuzz'.
