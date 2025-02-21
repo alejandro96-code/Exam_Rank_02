@@ -1,77 +1,49 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   str_capitalizer.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/25 01:25:51 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/07/25 01:25:54 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <unistd.h>
-#include <stdlib.h>
 
-static void	ft_str_capitalizer(char *str);
-static int	ft_tolower(int c);
-static int	ft_toupper(int c);
-static int	ft_isspace(int c);
-
-int	main(int argc, char **argv)
+void str_capitalize_word(char *str)
 {
-	int	index;
+    int cont = 0;
+    int in_word = 0;
 
-	if (argc < 0x2)
-		write(STDOUT_FILENO, "\n", sizeof(char));
-	else
-	{
-		index = 0x1;
-		while (index < argc)
-		{
-			ft_str_capitalizer(argv[index]);
-			write(STDOUT_FILENO, "\n", sizeof(char));
-			index++;
-		}
-	}
-	return (EXIT_SUCCESS);
+    while (str[cont])
+    {
+        if ((str[cont] >= 'a' && str[cont] <= 'z') || (str[cont] >= 'A' && str[cont] <= 'Z'))
+        {
+            if (in_word == 0)
+            {
+                if (str[cont] >= 'a' && str[cont] <= 'z')
+                    str[cont] -= 32;
+                write(1, &str[cont], 1);
+                in_word = 1;
+            }
+            else
+            {
+                if (str[cont] >= 'A' && str[cont] <= 'Z')
+                    str[cont] += 32;
+                write(1, &str[cont], 1);
+            }
+        }
+        else
+        {
+            write(1, &str[cont], 1);
+            in_word = 0;
+        }
+        cont++;
+    }
 }
 
-static void	ft_str_capitalizer(char *str)
+int main(int argc, char **argv)
 {
-	int	capitalize_next;
-
-	capitalize_next = 0x1;
-	while (*str)
-	{
-		if (capitalize_next)
-			*str = ft_toupper(*str);
-		else if (!capitalize_next)
-			*str = ft_tolower(*str);
-		write(STDOUT_FILENO, str, sizeof(char));
-		if (ft_isspace(*str))
-			capitalize_next = 0x1;
-		else
-			capitalize_next = 0x0;
-		str++;
-	}
-}
-
-static int	ft_tolower(int c)
-{
-	if ((c >= 'A') && (c <= 'Z'))
-		c += ('a' - 'A');
-	return (c);
-}
-
-static int	ft_toupper(int c)
-{
-	if ((c >= 'a') && (c <= 'z'))
-		c -= ('a' - 'A');
-	return (c);
-}
-
-static int	ft_isspace(int c)
-{
-	return ((c == ' ') || ((c >= '\t') && (c <= '\r')));
+    int contAC = 1;
+    if (argc >= 2)
+    {
+        while (contAC < argc)
+        {
+            str_capitalize_word(argv[contAC]);
+            write(1, "\n", 1);
+            contAC++;
+        }
+    }
+    else
+        write(1, "\n", 1);
 }

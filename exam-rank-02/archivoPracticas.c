@@ -1,51 +1,43 @@
 #include <unistd.h>
 
-int ft_write_number(int number)
+str_capitalize_word(char *str)
 {
-    char str[10] = "0123456789";
-    if(number > 9)
-        ft_write_number(number / 10);
-    write(1, &str[number % 10], 1);
-    return 0;
-}
+    int cont = 0;
 
-int ft_atoi(char *str)
-{
-    int resultado = 0;
-    
-    while(*str >= '0' && *str <= '9')
+    while(str[cont])
     {
-        resultado = resultado * 10 + (*str - '0');
-        str++;
-    }
-    return (resultado);
+        if(str[cont]>= 'a' && str[cont] <= 'z' || str[cont]>= 'A' && str[cont] <= 'Z')
+        {
+            if(str[cont+1] == ' ' || str[cont+1]  == '\t' || str[cont+1] == '\0')
+            {
+                if(str[cont]>= 'a' && str[cont] <= 'z')
+                {
+                    str[cont] = str[cont] - 32;
+                }
+            }
 
-}
+            else if(str[cont]>= 'A' && str[cont] <= 'Z')
+            {
+                str[cont] = str[cont] + 32;
+            }
 
-int print_mult(int number)
-{
-    int mult_cont = 1;
-    int resultado;
-    while(mult_cont <= 9)
-    {
-        resultado = mult_cont * number;
-        ft_write_number(mult_cont);
-        write(1, " x ", 3);
-        ft_write_number(number);
-        write(1, " = ", 3);
-        ft_write_number(resultado);
-        write(1, "\n", 1);
-        mult_cont++;
+        }
+        write(1, &str[cont], 1);
+        cont++;
     }
-    return 0;
 }
 
 int	    main(int argc, char **argv)
 {
-    if(argc == 2)
+    int contAC = 1;
+    if(argc == 1)
     {
-        int number = ft_atoi(argv[1]);
-        print_mult(number);
+        write(1, "\n", 1);
     }
-    write(1, "\n", 1);
+    while(contAC < argc)
+    {
+        str_capitalize_word(argv[contAC]);
+        write(1, "\n", 1);
+        contAC++;
+    }
 }
