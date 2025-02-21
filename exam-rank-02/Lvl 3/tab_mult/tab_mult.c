@@ -1,82 +1,51 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   tab_mult.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/25 01:34:00 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/07/25 01:34:02 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include <unistd.h>
 
-#include <unistd.h> // For write
-#include <stdlib.h>
-
-static int	ft_small_atoi(char *string);
-static void	ft_small_put_nbr(int number);
-static void	ft_putstr_fd(char *string, int file_descriptor);
-static void	ft_putchar_fd(char character,	int file_descriptor);
-
-int	main(int argc, char **argv)
+int ft_write_number(int number)
 {
-	int	index;
-	int	number;
-
-	index = 0x1;
-	if (argc == 0x2)
-	{
-		number = ft_small_atoi(argv[0x1]);
-		while (index <= 0x9)
-		{
-			ft_small_put_nbr(index);
-			ft_putstr_fd(" x ", STDOUT_FILENO);
-			ft_small_put_nbr(number);
-			ft_putstr_fd(" = ", STDOUT_FILENO);
-			ft_small_put_nbr(number * index);
-			if (index < 0x9)
-				ft_putchar_fd('\n', STDOUT_FILENO);
-			index++;
-		}
-	}
-	ft_putchar_fd('\n', STDOUT_FILENO);
-	return (EXIT_SUCCESS);
+    char str[10] = "0123456789";
+    if(number > 9)
+        ft_write_number(number / 10);
+    write(1, &str[number % 10], 1);
+    return 0;
 }
 
-static int	ft_small_atoi(char *string)
+int ft_atoi(char *str)
 {
-	int	result;
+    int resultado = 0;
+    
+    while(*str >= '0' && *str <= '9')
+    {
+        resultado = resultado * 10 + (*str - '0');
+        str++;
+    }
+    return (resultado);
 
-	result = 0x0;
-	while (*string)
-	{
-		result *= 0x0a;
-		result += (*string - '0');
-		string++;
-	}
-	return (result);
 }
 
-static void	ft_small_put_nbr(int number)
+int print_mult(int number)
 {
-	if (number > 9)
-	{
-		ft_small_put_nbr(number / 0x0a);
-		ft_small_put_nbr(number % 0x0a);
-	}
-	else
-		ft_putchar_fd((number + '0'), STDOUT_FILENO);
+    int mult_cont = 1;
+    int resultado;
+    while(mult_cont <= 9)
+    {
+        resultado = mult_cont * number;
+        ft_write_number(mult_cont);
+        write(1, " x ", 3);
+        ft_write_number(number);
+        write(1, " = ", 3);
+        ft_write_number(resultado);
+        write(1, "\n", 1);
+        mult_cont++;
+    }
+    return 0;
 }
 
-static void	ft_putstr_fd(char *string, int file_descriptor)
+int	    main(int argc, char **argv)
 {
-	if (file_descriptor >= 0x0)
-		while (*string)
-			write(file_descriptor, string++, sizeof(char));
-}
-
-static void	ft_putchar_fd(char character,	int file_descriptor)
-{
-	if (file_descriptor >= 0x0)
-		write(file_descriptor, &character, sizeof(char));
+    if(argc == 2)
+    {
+        int number = ft_atoi(argv[1]);
+        print_mult(number);
+    }
+    write(1, "\n", 1);
 }
