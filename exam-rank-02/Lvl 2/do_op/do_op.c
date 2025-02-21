@@ -10,55 +10,45 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-int	atoi(const char *str)
+int ft_atoi(const char *str)
 {
-	int result = 0;
-	int sign = 1;
-
-	while (*str == ' ' || (*str >= 9 && *str <= 13))
-    {
+    int result = 0;
+    int sign = 1;
+    while(*str == ' ' || (*str >= 9 && *str <= 13))
         str++;
-    }  	
-	if (*str == '-')
+    if(*str == '-' || *str == '+')
+        if(*str =='-')
+            sign = -1;
+        *str++;
+    while(*str >= '0' && *str <= '9')
     {
-        sign = -1;
-    }	
-	if (*str == '-' || *str == '+')
-    {
-		str++;
+        result = result * 10 + *str - '0';
+        str++;
     }
-	while (*str >= '0' && *str <= '9')
-	{
-		result = result * 10 + *str - '0';
-		str++;
-	}
-	return (sign * result);
+    return (sign * result);
 }
 
-int main(int argc, char **argv)
+
+int main (int argc, char **argv)
 {
+    int resultado;
     if(argc == 4)
     {
-        if(argv[2][0] == '+')
+        if(argv[0] && argv[2])
         {
-            printf("%d", (atoi(argv[1]) + atoi(argv[3])));
+            if(argv[2] == '+')
+                resultado = ft_atoi(argv[1]) + ft_atoi(argv[3]);
+            else if(argv[2] == '-')
+                resultado = ft_atoi(argv[1]) - ft_atoi(argv[3]);
+            else if(argv[2] == '*')
+                resultado = ft_atoi(argv[1]) * ft_atoi(argv[3]);
+            else if(argv[2] == '/')
+                resultado = ft_atoi(argv[1]) / ft_atoi(argv[3]);
+            else if(argv[2] == '%')
+                resultado = ft_atoi(argv[1]) % ft_atoi(argv[3]);
+            write(1, &resultado ,1);
         }
-        else if(argv[2][0] == '-')
-        {
-            printf("%d", (atoi(argv[1]) - atoi(argv[3])));;
-        }
-        else if(argv[2][0] == '*')
-        {
-            printf("%d", (atoi(argv[1]) * atoi(argv[3])));
-        }
-        else if(argv[2][0] == '/')
-        {
-            printf("%d", (atoi(argv[1]) / atoi(argv[3])));
-        }
-        else if(argv[2][0] == '%')
-        {
-            printf("%d", (atoi(argv[1]) % atoi(argv[3])));
-        }
+        write(1, "\n", 1);
     }
-    printf("\n");
+    return 0;
 }

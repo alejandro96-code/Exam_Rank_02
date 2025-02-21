@@ -1,24 +1,27 @@
 #include <stdio.h>
 
-size_t ft_strcspn(const char *s, const char *reject)
+size_t	ft_strcspn(const char *s, const char *reject)
 {
-    size_t cont1;
-    size_t cont2;
-    
-    cont1 = 0;
-    while(s[cont1++])
+    int contstr = 0;
+    int contrej;
+
+    while(s[contstr])
     {
-        cont2 = 0;
-        while (reject[cont2])
+        contrej = 0;
+        while(reject[contrej])
         {
-            if (s[cont1] == reject[cont2++])
+            if(s[contstr] == reject[contrej])
             {
-                return (cont1);
+                return(contstr);
             }
+            contrej++;
         }
+        contstr++;
     }
-    return (cont1);
 }
 
-//te devuelve un conteo de los caracteres que sean iguales ne las 2 cadenas
-//Ej: "Hola mundo" y "Hola muaaaaa" = 7 (Hola mu)
+//buscar en reject cada caracter en la str y
+// devuelve el numero de caracteres cuando encuentra una
+
+//Ej: "hola"  "ael" -> 2
+//Ej: "hola"  "aelh" -> 4

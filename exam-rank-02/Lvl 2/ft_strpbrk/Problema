@@ -4,7 +4,7 @@ Funciones permitidas: Ninguna
 -------------------------------------------------- -------------
 
 Reproducir exactamente el comportamiento de la función strpbrk
-(hombre strpbrk).
+(man strpbrk).
 
 La función debe crearse un prototipo de la siguiente manera:
 

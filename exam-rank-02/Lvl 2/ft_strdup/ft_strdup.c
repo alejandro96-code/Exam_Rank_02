@@ -2,24 +2,24 @@
 
 char *ft_strdup(char *src)
 {
-    char    *tmp;
-    int src_count = 0;
-    int count = 0;
+    char *tmp;
+    int contsrc = 0;
+    int conttemp = 0;
 
-    while(src[src_count])
-    {
-        src_count++;
-    }
-    tmp = malloc(sizeof(char) * src_count + 1);
+    while(src[contsrc])
+        contsrc++;
+    tmp = malloc(sizeof (char) * contsrc + 1);
     if(!tmp)
-    {
         return (NULL);
-    }
-    while(src[src_count])
+    while(src[contsrc])
     {
-        tmp[count] = src[count];
-        count++;
+        tmp[conttemp] = src[contsrc];
+        contsrc++;
+        conttemp++;
     }
-    tmp[count] = 0;
+    tmp[conttemp] = '\0';
     return (tmp);
 }
+
+//recorre la cadena src, reserva memoria, la copia entera en otra cadena
+//le añade un null al final y la imprime
