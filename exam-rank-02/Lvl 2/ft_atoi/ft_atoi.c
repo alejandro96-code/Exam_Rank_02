@@ -14,7 +14,6 @@ int ft_atoi(const char *str)
 {
     int resultado = 0;
     int sign = 1;
-
     while(*str == ' ' || (*str >= 9 && *str <= 13))
         *str++;
     if(*str == '-' || *str == '+')
@@ -28,5 +27,5 @@ int ft_atoi(const char *str)
         resultado = resultado * 10 + (*str - '0');
         str++;
     }
-    return (sign * resultado);
+    return(sign * resultado);
 }

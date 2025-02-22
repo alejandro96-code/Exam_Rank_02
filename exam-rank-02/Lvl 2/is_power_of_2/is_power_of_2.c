@@ -1,14 +1,5 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   is_power_of_2.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/24 08:47:32 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/08/22 11:38:44 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include <unistd.h>
+#include <stdio.h>
 
 int	    is_power_of_2(unsigned int n)
 {
@@ -18,3 +9,9 @@ int	    is_power_of_2(unsigned int n)
         n = n / 2;
     return (n == 1);
 }
+
+// int main (void)
+// {
+//     int num = is_power_of_2(16);
+//     printf("Resultado %d\n", num);
+// }

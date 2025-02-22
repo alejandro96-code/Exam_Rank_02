@@ -10,3 +10,7 @@ Esta función devuelve 1 si el número dado es una potencia de 2; en caso contra
 Su función debe declararse de la siguiente manera:
 
 int	    is_power_of_2(unsigned int n)
+
+8 / 2 = 4 ==== % 0
+4 / 2 = 2 ==== % 0
+2 / 2 = 1 ==== % 1

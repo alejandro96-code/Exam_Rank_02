@@ -21,28 +21,19 @@ int ft_rot_13(int argc, char **argv)
 	{
 		while(argv[1][cont])
 		{
-			if(argv[1][cont] >= 'a' && argv[1][cont] <= 'z')
-			{
-				argv[1][cont] = (argv[1][cont] - 'a' + 13) % 26 + 'a';
-			}
-			if(argv[1][cont] >= 'A' && argv[1][cont] <= 'Z')
-			{
-				argv[1][cont] = (argv[1][cont] - 'A' + 13) % 26 + 'A';
-			}
-			write(1, argv[1][cont], 1);
-			cont++;
+			if ((	argv[1][cont] >= 'a' && argv[1][cont] <= 'm')|| (argv[1][cont] >= 'A' && argv[1][cont] <= 'M'))
+                argv[1][cont] += 13;
+            else if ((argv[1][cont] >= 'n' && argv[1][cont] <= 'z') || (argv[1][cont] >= 'N' && argv[1][cont] <= 'Z'))
+                argv[1][cont] -= 13;
+            write(1, &argv[1][cont], 1);
+            cont++;
 		}
 	}
 	write(1, "\n", 1);
 	return(0); 
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
-    // Definir el texto "My horse is Amazing." como argumento
-    char *argv[] = {"programa", "My horse is Amazing.", NULL};
-    
-    // Llamar a la función ft_rot_13 con los argumentos fijos
-    ft_rot_13(2, argv);
-    return (0);
+    return ft_rot_13(argc, argv);
 }

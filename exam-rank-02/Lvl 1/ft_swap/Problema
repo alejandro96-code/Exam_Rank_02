@@ -8,4 +8,4 @@ se pasan como parámetros.
 
 Su función debe declararse de la siguiente manera:
 
-vacío ft_swap(int *a, int *b);
+void ft_swap(int *a, int *b);
