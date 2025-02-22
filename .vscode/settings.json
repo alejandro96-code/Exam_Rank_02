@@ -60,6 +60,7 @@
     "Problema": "yaml",
     "stdio.h": "c",
     "unistd.h": "c",
-    "stdlib.h": "c"
+    "stdlib.h": "c",
+    "ft_list.h": "c"
   }
 }
