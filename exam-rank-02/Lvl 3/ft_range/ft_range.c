@@ -30,7 +30,7 @@ int *ft_range(int start, int end)
     }
     return (tab);
 }
-
+/*
 int main()
 {
     int start = 1;
@@ -57,3 +57,4 @@ int main()
 
     return 0;
 }
+*/

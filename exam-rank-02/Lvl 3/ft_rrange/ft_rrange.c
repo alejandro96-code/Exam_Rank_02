@@ -32,24 +32,26 @@ int *ft_rrange(int start, int end)
     return tab;
 }
 
-// int main()
-// {
-//     int start = 1;
-//     int end = 3;
-//     int *range;
-//     int i;
-//     range = ft_rrange(start, end);
-//     if (range == NULL)
-//     {
-//         printf("Memory allocation failed\n");
-//         return 1;
-//     }
-//     int size = ft_absolute_value(end - start) + 1;  // Asegurarse de que se incluye el último valor
-//     for (i = 0; i < size; i++)
-//     {
-//         printf("%d ", range[i]);
-//     }
-//     printf("\n");
-//     free(range);
-//     return 0;
-// }
+/*
+int main()
+{
+    int start = 1;
+    int end = 3;
+    int *range;
+    int i;
+    range = ft_rrange(start, end);
+    if (range == NULL)
+    {
+        printf("Memory allocation failed\n");
+        return 1;
+    }
+    int size = ft_absolute_value(end - start) + 1;  // Asegurarse de que se incluye el último valor
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", range[i]);
+    }
+    printf("\n");
+    free(range);
+    return 0;
+}
+*/
