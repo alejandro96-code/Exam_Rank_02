@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alejanr2 <alejanr2@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/24 14:16:42 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/08/19 16:41:37 by gicomlan         ###   ########.fr       */
+/*   Updated: 2025/02/23 11:17:06 by alejanr2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ char *ft_itoa(int nbr)
 	return (string);
 }
 
+/*
 int	main(void)
 {
 	printf("0 -> %s\n", ft_itoa(0));
@@ -80,3 +81,4 @@ int	main(void)
 	printf("-2147483648-> %s\n", ft_itoa(-2147483648));
 	printf("2147483647-> %s\n", ft_itoa(2147483647));
 }
+*/
