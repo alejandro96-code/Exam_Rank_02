@@ -1,42 +1,55 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_rrange.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/25 02:54:22 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/07/25 02:54:24 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
+#include <stdio.h>
 #include <stdlib.h>
 
-int	ft_absolute_value(int nbr)
+int ft_absolute_value(int number)
 {
-	if (nbr < 0)
-		return (-nbr);
-	return (nbr);
+    if (number < 0)
+        return (-number);
+    return (number);
 }
 
-int	*ft_rrange(int start, int end)
+int *ft_rrange(int start, int end)
 {
-	int	idx;
-	int	size;
-	int	*tab;
+    int size;
+    int *tab;
+    int cont;
 
-	idx = 0;
-	if (start > end)
-		return (ft_rrange(end, start));
-	size = ft_absolute_value(start - end);
-	tab = (int *)malloc(sizeof(int) * size + 1);
-	if (!tab)
-		return (0);
-	while (idx < start)
-	{
-		tab[idx] = start;
-		start++;
-		idx++;
-	}
-	return (tab);
+    size = ft_absolute_value(start - end) + 1;
+    tab = (int *)malloc(sizeof(int) * size);
+    if (!tab)
+        return NULL;
+    cont = 0;
+    if (start < end)
+    {
+        while (start <= end)
+        {
+            tab[cont] = end;
+            end--;
+            cont++;
+        }
+    }
+
+    return tab;
 }
+
+// int main()
+// {
+//     int start = 1;
+//     int end = 3;
+//     int *range;
+//     int i;
+//     range = ft_rrange(start, end);
+//     if (range == NULL)
+//     {
+//         printf("Memory allocation failed\n");
+//         return 1;
+//     }
+//     int size = ft_absolute_value(end - start) + 1;  // Asegurarse de que se incluye el último valor
+//     for (i = 0; i < size; i++)
+//     {
+//         printf("%d ", range[i]);
+//     }
+//     printf("\n");
+//     free(range);
+//     return 0;
+// }

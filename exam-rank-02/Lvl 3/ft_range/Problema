@@ -5,7 +5,7 @@ Allowed functions: malloc
 
 Escribe la siguiente función:
 
-int *ft_range(int inicio, int fin);
+int *ft_range(int start, int end);
 
 Debe asignar (con malloc()) una matriz de números enteros, llenarla con números consecutivos
 valores que comienzan al principio y terminan al final (¡incluidos el inicio y el final!), luego
