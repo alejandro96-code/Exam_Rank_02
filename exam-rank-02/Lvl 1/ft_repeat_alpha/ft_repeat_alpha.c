@@ -1,18 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_repeat_alpha.c                                  :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/29 16:31:14 by marvin            #+#    #+#             */
-/*   Updated: 2024/11/29 16:31:14 by marvin           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <unistd.h>
 
-int repeat_alpha(int argc, char **argv)
+int main(int argc, char **argv)
 {
 	int cont = 0;
     int repleter = 0;
@@ -33,9 +21,4 @@ int repeat_alpha(int argc, char **argv)
 	}
 	write(1, "\n", 1);
 	return(0); 
-}
-
-int main(int argc, char **argv)
-{
-    return repeat_alpha(argc, argv);
 }

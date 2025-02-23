@@ -14,14 +14,11 @@
 
 char *rev_print(char *str)
 {
-	int cont;
-	
-	cont = 0;
-	while (str[cont])
-		cont++;
-	while(--cont >= 0)
-		write(1, &str[cont], 1);
-	write(1, "\n", 1);
+    int cont = 0;
+    while(str[cont])
+        cont++;
+    while(cont--)
+        write(1, &str[cont], 1);
 }
 
 
