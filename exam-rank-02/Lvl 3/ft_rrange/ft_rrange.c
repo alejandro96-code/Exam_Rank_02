@@ -12,23 +12,23 @@ int *ft_rrange(int start, int end)
 {
     int size;
     int *tab;
-    int cont;
+    int cont = 0;
 
-    size = ft_absolute_value(start - end) + 1;
+    size = ft_absolute_value(start - end) +1;
     tab = (int *)malloc(sizeof(int) * size);
     if (!tab)
-        return NULL;
-    cont = 0;
-    if (start < end)
-    {
-        while (start <= end)
-        {
-            tab[cont] = end;
-            end--;
-            cont++;
-        }
-    }
+    return NULL;
 
+    if (start <= end)
+    {
+        while (end >= start)
+            tab[cont++] = end--;
+    }
+    else
+    {
+        while (end <= start)
+            tab[cont++] = end++;
+    }
     return tab;
 }
 

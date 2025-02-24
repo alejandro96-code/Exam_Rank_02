@@ -12,7 +12,7 @@ int *ft_range(int start, int end)
     int size;
     int *tab;
     int step = 0;
-    int index= 0;
+    int cont= 0;
 
     size =ft_absolute_value(end - start)+1;
     tab = (int *)malloc(sizeof(int) * size);
@@ -22,11 +22,11 @@ int *ft_range(int start, int end)
         step = 1;
     else
         step = -1;
-    while(index < size)
+    while(cont < size)
     {
-        tab[index] = start;
+        tab[cont] = start;
         start = start + step;
-        index++;
+        cont++;
     }
     return (tab);
 }

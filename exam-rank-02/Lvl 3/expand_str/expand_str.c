@@ -18,7 +18,9 @@ int	 main(int argc, char **argv)
 			if (!(argv[1][cont] == ' ' || argv[1][cont] == '\t'))
 			{
 				if (new_space)
+				{
 					write(1, "   ", 3);
+				}
 				new_space = 0;
 				write(1, &argv[1][cont], 1);
 			}
