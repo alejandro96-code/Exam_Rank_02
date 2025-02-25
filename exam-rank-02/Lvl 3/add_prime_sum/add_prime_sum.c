@@ -1,89 +1,62 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   add_prime_sum.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/25 01:10:40 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/07/25 01:10:43 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include <unistd.h>
 
-#include <unistd.h> // For write
-
-void	ft_small_putnbr(int nbr)
+int ft_write_number(int number)
 {
-	char	digit_char;
+	char str[10] = "0123456789";
 
-	if (nbr > 9)
-	{
-		ft_small_putnbr(nbr / 10);
-		ft_small_putnbr(nbr % 10);
-	}
-	else
-	{
-		digit_char = nbr + '0';
-		write(1, &digit_char, 1);
-	}
+	if(number > 9)
+		ft_write_number(number / 10);
+	write(1, &str[number % 10], 1);
 }
 
-int	ft_is_prime(int nbr)
+int	ft_atoi(const char *str)
 {
-	int	check;
+	int cont = 0;
+	int result = 0;
 
-	check = 2;
-	if (nbr <= 1)
-		return (0);
-	while (check < nbr)
+	if (!str[cont])
+		return (-1);
+	while (str[cont])
 	{
-		if ((nbr % check) == 0)
-			return (0);
-		check++;
-	}
-	return (1);
-}
-
-int	ft_short_atoi(char *str)
-{
-	int	idx;
-	int	result;
-
-	idx = 0;
-	result = 0;
-	while (str[idx] != '\0')
-	{
-		result *= 10;
-		result += str[idx] - '0';
-		idx++;
+		if (str[cont] < '0' || str[cont] > '9')
+			return (-1);
+		result = result * 10 + (str[cont] - '0');
+		cont++;
 	}
 	return (result);
 }
 
-int	ft_add_prime_sum(int nbr)
+int	is_prime(int n)
 {
-	int	idx;
-	int	sum;
+	int cont = 2;
 
-	idx = 2;
-	sum = 0;
-	if (nbr <= 0)
+	if (n < 2)
 		return (0);
-	while (idx <= nbr)
+	while (cont * cont <= n)
 	{
-		if (ft_is_prime(idx))
-			sum += idx;
-		idx++;
+		if (n % cont == 0)
+			return (0);
+		cont++;
 	}
-	return (sum);
+	return (1);
 }
 
-int	main(int argc, char **argv)
+int	main(int ac, char **av)
 {
-	if (argc == 2)
-		ft_small_putnbr(ft_add_prime_sum(ft_short_atoi((argv[1]))));
-	else
-		write(1, "0", 1);
+	int n, sum = 0, cont = 2;
+
+	if (ac != 2 || (n = ft_atoi(av[1])) <= 0)
+	{
+		write(1, "0\n", 2);
+		return (0);
+	}
+	while (cont <= n)
+	{
+		if (is_prime(cont))
+			sum += cont;
+		cont++;
+	}
+	ft_write_number(sum);
 	write(1, "\n", 1);
 	return (0);
 }

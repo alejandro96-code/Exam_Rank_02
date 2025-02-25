@@ -19,22 +19,12 @@ int main (int argc, char **argv )
     {
         while(argv[1][cont])
         {
-            if(argv[1][cont] > 'a' && argv[1][cont] < 'y')
-            {
+            if(argv[1][cont] >= 'a' && argv[1][cont] <= 'y')
                 argv[1][cont] = argv[1][cont] + 1;
-            }
-            else if(argv[1][cont] > 'A' && argv[1][cont] < 'Y')
-            {
+            else if(argv[1][cont] >= 'A' && argv[1][cont] <= 'Y')
                 argv[1][cont] = argv[1][cont] + 1;
-            }
-            else if(argv[1][cont] == 'z')
-            {
+            else if(argv[1][cont] == 'z' || argv[1][cont] == 'Z')
                 argv[1][cont] = argv[1][cont] - 25;
-            }
-            else if(argv[1][cont] == 'Z')
-            {
-                argv[1][cont] = argv[1][cont] - 25;
-            }
             write(1, &argv[1][cont], 1);
             cont++;
         }

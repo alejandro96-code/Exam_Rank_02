@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   fizzbuzz.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/29 16:31:14 by marvin            #+#    #+#             */
-/*   Updated: 2024/11/29 16:31:14 by marvin           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <unistd.h>
 
 int ft_write_number(int number)
@@ -17,9 +5,7 @@ int ft_write_number(int number)
 	char str[10] = "0123456789";
 
 	if(number > 9)
-	{
 		ft_write_number(number / 10);
-	}
 	write(1, &str[number % 10], 1);
 }
 

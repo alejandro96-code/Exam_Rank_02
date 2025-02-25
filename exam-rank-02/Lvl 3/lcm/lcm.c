@@ -1,40 +1,23 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   lcm.c                                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/25 02:18:13 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/07/25 02:20:11 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include <stdio.h>
-#include <stdlib.h>
-
-unsigned int	lcm(unsigned int a, unsigned int b);
-
-int	main(void)
+unsigned int lcm(unsigned int a, unsigned int b)
 {
-	printf("%u\n", lcm(14, 24));
-	return (EXIT_SUCCESS);
+	unsigned int multiple;
+
+	if (a == 0 || b == 0)
+		return 0;
+	if (a > b)
+		multiple = a;
+	else
+		multiple = b;
+	while (1)
+	{
+		if (multiple % a == 0 && multiple % b == 0)
+			return multiple;
+		multiple++;;
+	}
 }
 
-unsigned int	lcm(unsigned int a, unsigned int b)
+int main(void)
 {
-	unsigned int	lcm;
-
-	if ((a == 0x0) || (b == 0x0))
-		return (0x0);
-	if (a > b)
-		lcm = a;
-	else
-		lcm = b;
-	while ("The prophecy is true")
-	{
-		if (((lcm % a) == 0x0) && ((lcm % b) == 0x0))
-			return (lcm);
-		++lcm;
-	}
+	printf("%u\n", lcm(14, 24));
+	return 0;
 }
