@@ -16,8 +16,8 @@ unsigned int lcm(unsigned int a, unsigned int b)
 	}
 }
 
-int main(void)
-{
-	printf("%u\n", lcm(14, 24));
-	return 0;
-}
+// int main(void)
+// {
+// 	printf("%u\n", lcm(14, 24));
+// 	return 0;
+// }

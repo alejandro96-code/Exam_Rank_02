@@ -1,43 +1,41 @@
 #include <unistd.h>
 
-str_capitalize_word(char *str)
-{
-    int cont = 0;
-
-    while(str[cont])
-    {
-        if(str[cont]>= 'a' && str[cont] <= 'z' || str[cont]>= 'A' && str[cont] <= 'Z')
-        {
-            if(str[cont+1] == ' ' || str[cont+1]  == '\t' || str[cont+1] == '\0')
-            {
-                if(str[cont]>= 'a' && str[cont] <= 'z')
-                {
-                    str[cont] = str[cont] - 32;
-                }
-            }
-
-            else if(str[cont]>= 'A' && str[cont] <= 'Z')
-            {
-                str[cont] = str[cont] + 32;
-            }
-
-        }
-        write(1, &str[cont], 1);
-        cont++;
-    }
-}
-
-int	    main(int argc, char **argv)
+int main(int argc, char **argv)
 {
     int contAC = 1;
-    if(argc == 1)
+    
+    if (argc == 1)
     {
         write(1, "\n", 1);
     }
-    while(contAC < argc)
+    
+    while (contAC < argc)
     {
-        str_capitalize_word(argv[contAC]);
+        char *str = argv[contAC];
+        int cont = 0;
+
+        while (str[cont])
+        {
+            if ((str[cont] >= 'a' && str[cont] <= 'z') || (str[cont] >= 'A' && str[cont] <= 'Z'))
+            {
+                if (str[cont + 1] == ' ' || str[cont + 1] == '\t' || str[cont + 1] == '\0')
+                {
+                    if (str[cont] >= 'a' && str[cont] <= 'z')
+                    {
+                        str[cont] = str[cont] - 32;
+                    }
+                }
+                else if (str[cont] >= 'A' && str[cont] <= 'Z')
+                {
+                    str[cont] = str[cont] + 32;
+                }
+            }
+            write(1, &str[cont], 1);
+            cont++;
+        }
         write(1, "\n", 1);
         contAC++;
     }
+
+    return 0;
 }

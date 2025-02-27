@@ -1,7 +1,7 @@
+#include <stddef.h>
+
 #ifndef FT_LIST_H
 # define FT_LIST_H
-
-# include <stddef.h>
 
 typedef struct s_list
 {

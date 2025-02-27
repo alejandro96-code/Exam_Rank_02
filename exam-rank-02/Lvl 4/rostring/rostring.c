@@ -1,69 +1,67 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   rostring.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/08/19 12:58:47 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/08/19 12:58:50 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include <unistd.h>
+#include <stdlib.h>
 
-#include <unistd.h> // For write
-
-void	ft_putchar(char c)
+int is_space(char c)
 {
-	write(1, &c, 1);
+    return (c == ' ' || c == '\t');
 }
 
-int	is_space(char c)
+char *extract_first_word(char *str, int *index)
 {
-	if ((c == ' ') || (c == '\t'))
-		return (1);
-	return (0);
+    while (is_space(str[*index]))
+        (*index)++;
+    int start = *index;
+    while (str[*index] && !is_space(str[*index]))
+        (*index)++;
+    int len = *index - start;
+    char *word = (char *)malloc(len + 1);
+    if (!word)
+        return (NULL);
+    for (int i = 0; i < len; i++)
+        word[i] = str[start + i];
+    word[len] = '\0';
+    return (word);
 }
 
-void	ft_print_first_word(char *str, int begin_space)
+void print_remaining_words(char *str, int index)
 {
-	while (str[begin_space] != '\0' && !is_space(str[begin_space]))
-	{
-		ft_putchar(str[begin_space]);
-		begin_space++;
-	}
+    while (is_space(str[index]))
+        index++;
+    int first = 1;
+    while (str[index])
+    {
+        if (!is_space(str[index]))
+        {
+            if (!first)
+                write(1, " ", 1);
+            first = 0;
+            while (str[index] && !is_space(str[index]))
+                write(1, &str[index++], 1);
+        }
+        else
+            index++;
+    }
 }
 
-void	rostring(char *str)
+int main(int argc, char **argv)
 {
-	int	idx;
-	int	begin_space;
-
-	begin_space = 0;
-	while (str[begin_space] != '\0' && is_space(str[begin_space]))
-		begin_space++;
-	idx = begin_space;
-	while (str[idx] != '\0' && !is_space(str[idx]))
-		idx++;
-	while (str[idx] != '\0')
-	{
-		if (str[idx] != '\0' && !is_space(str[idx]) && is_space(str[idx - 1]))
-		{
-			while (str[idx] != '\0' && !is_space(str[idx]))
-			{
-				ft_putchar(str[idx]);
-				idx++;
-			}
-			ft_putchar(' ');
-		}
-		idx++;
-	}
-	ft_print_first_word(str, begin_space);
-}
-
-int	main(int argc, char **argv)
-{
-	if (argc > 1)
-		rostring(argv[1]);
-	ft_putchar('\n');
-	return (0);
+    if (argc > 1 && argv[1][0])
+    {
+        int index = 0;
+        char *first_word = extract_first_word(argv[1], &index);
+        if (!first_word)
+            return (1);
+        print_remaining_words(argv[1], index);
+        if (*first_word)
+        {
+            if (index > 0)
+                write(1, " ", 1);
+            int i = 0;
+            while (first_word[i])
+                write(1, &first_word[i++], 1);
+        }
+        free(first_word);
+    }
+    write(1, "\n", 1);
+    return (0);
 }

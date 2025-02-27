@@ -10,7 +10,7 @@ void ft_putstr(char *str)
     }
 }
 
-int main(void)
-{
-    ft_putstr("alejandro");
-}
+// int main(void)
+// {
+//     ft_putstr("alejandro");
+// }

@@ -1,46 +1,41 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   fprime.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/25 11:38:58 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/08/19 16:40:21 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include <stdio.h>
+#include <stdlib.h>
 
-#include <stdlib.h> //atoi
-#include <stdio.h> //printf
-
-static void	ft_prime(int number)
+int main(int argc, char **argv)
 {
-	static int	prime;
+    if (argc != 2) {
+        printf("\n");
+        return 0;
+    }
 
-	prime = 0x2;
-	if (number == 0x1)
-	{
-		printf("1");
-		return ;
-	}
-	while (prime <= number)
-	{
-		if ((number % prime) == 0x0)
-		{
-			printf("%d", prime);
-			if (number != prime)
-				printf("*");
-			number /= prime;
-		}
-		else
-			prime++;
-	}
-}
+    int n = atoi(argv[1]);
 
-int	main(int argc, char **argv)
-{
-	if (argc == 0x2)
-		ft_prime(atoi(argv[0x1]));
-	printf("\n");
-	return (EXIT_SUCCESS);
+    if (n == 1) {
+        printf("1\n");
+        return 0;
+    }
+
+    int factor = 2;
+    int first = 1;
+
+    while (factor * factor <= n) {
+        while (n % factor == 0) {
+            if (!first)
+                printf("*");
+            printf("%d", factor);
+            n /= factor;
+            first = 0;
+        }
+        factor++;
+    }
+
+    if (n > 1) {
+        if (!first)
+            printf("*");
+        printf("%d", n);
+    }
+
+    printf("\n");
+
+    return 0;
 }

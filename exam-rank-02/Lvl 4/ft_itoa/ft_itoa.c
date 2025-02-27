@@ -1,74 +1,51 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_itoa.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: alejanr2 <alejanr2@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/24 14:16:42 by gicomlan          #+#    #+#             */
-/*   Updated: 2025/02/23 11:17:06 by alejanr2         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include <stdlib.h>
 
-#include <stdio.h>  //For printf
-#include <stdlib.h> //For malloc
-
-static int	ft_length(long number)
+static int get_num_len(int nbr)
 {
-	int	length;
-
-	length = 0;
-	if (number == 0)
-		return (1);
-	if (number < 0)
-	{
-		number *= -1;
-		length++;
-	}
-	while (number > 0)
-	{
-		number /= 10;
-		length++;
-	}
-	return (length);
-}
-
-static void	ft_fill_string(char *string, long number, int len)
-{
-	string[len] = '\0';
-	if (number == 0x0)
-		string[0x0] = '0';
-	else
-	{
-		if (number < 0x0)
-		{
-			string[0x0] = '-';
-			number = -number;
-		}
-		while (number)
-		{
-			string[--len] = (number % 0xa) + '0';
-			number /= 0xa;
-		}
-	}
+    int len = 1; // Al menos un dígito será siempre necesario
+    if (nbr < 0)
+    {
+        nbr = -nbr;
+        len++; // Para el signo negativo
+    }
+    while (nbr >= 10)
+    {
+        nbr /= 10;
+        len++;
+    }
+    return (len);
 }
 
 char *ft_itoa(int nbr)
 {
-	int		length;
-	long	number;
-	char	*string;
+    int len;
+    char *str;
+    unsigned int num;
 
-	number = nbr;
-	length = ft_length(number);
-	string = ((char *)malloc(length + 0x1));
-	if (!string)
-		return (NULL);
-	ft_fill_string(string, number, length);
-	return (string);
+    len = get_num_len(nbr);
+    str = (char *)malloc(sizeof(char) * (len + 1));
+    if (!str)
+        return (NULL);
+
+    if (nbr < 0)
+    {
+        str[0] = '-';
+        num = -nbr;
+    }
+    else
+        num = nbr;
+
+    str[len] = '\0';
+    while (num >= 10)
+    {
+        str[--len] = (num % 10) + '0';
+        num /= 10;
+    }
+    str[--len] = num + '0';
+
+    return (str);
 }
 
-/*
 int	main(void)
 {
 	printf("0 -> %s\n", ft_itoa(0));
@@ -81,4 +58,4 @@ int	main(void)
 	printf("-2147483648-> %s\n", ft_itoa(-2147483648));
 	printf("2147483647-> %s\n", ft_itoa(2147483647));
 }
-*/
+

@@ -1,18 +1,36 @@
 #include <unistd.h>
 
-void print_hex(unsigned int n)
+unsigned long long ft_atoi(char *str)
 {
-	char hex_digits[] = "0123456789abcdef";
+    unsigned long long result = 0;
 
-	if (n >= 16)
-		print_hex(n / 16);
-	write(1, &hex_digits[n % 16], 1);
+    while (*str)
+    {
+        if (*str >= '0' && *str <= '9')
+        {
+            result = result * 10 + (*str - '0');
+        }
+        str++;
+    }
+    return result;
 }
 
-int main(int ac, char **av)
+void print_hex(unsigned long long number)
 {
-	if (ac == 2)
-		print_hex((unsigned int) atoi(av[1]));
-	write(1, "\n", 1);
-	return 0;
+    char hex_digits[] = "0123456789abcdef";
+
+    if (number >= 16)
+        print_hex(number / 16);
+    write(1, &hex_digits[number % 16], 1);
+}
+
+int main(int argc, char **argv)
+{
+    if (argc == 2)
+    {
+        unsigned long long number = ft_atoi(argv[1]);
+        print_hex(number);
+    }
+    write(1, "\n", 1);
+    return 0;
 }
