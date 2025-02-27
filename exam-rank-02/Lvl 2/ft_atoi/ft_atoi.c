@@ -29,3 +29,11 @@ int ft_atoi(const char *str)
     }
     return(sign * resultado);
 }
+
+int main() {
+    printf("%d\n", ft_atoi("   -42"));
+    printf("%d\n", ft_atoi("42"));
+    printf("%d\n", ft_atoi("   +123"));
+    printf("%d\n", ft_atoi("00056"));
+    return 0;
+}

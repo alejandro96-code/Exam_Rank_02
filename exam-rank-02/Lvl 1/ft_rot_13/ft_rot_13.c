@@ -1,18 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_rot_13.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: alejanr2 <alejanr2@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/29 16:31:14 by marvin            #+#    #+#             */
-/*   Updated: 2025/02/23 10:10:58 by alejanr2         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <unistd.h>
 
-int ft_rot_13(int argc, char **argv)
+int main(int argc, char **argv)
 {
 	int cont;
 
@@ -31,9 +19,4 @@ int ft_rot_13(int argc, char **argv)
 	}
 	write(1, "\n", 1);
 	return(0); 
-}
-
-int main(int argc, char **argv)
-{
-    return ft_rot_13(argc, argv);
 }

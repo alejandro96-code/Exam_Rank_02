@@ -3,18 +3,21 @@
 char *ft_strdup(char *src)
 {
     char *tmp;
-    int contsrc = 0;
+    int cont = 0;
     int conttemp = 0;
 
-    while(src[contsrc])
-        contsrc++;
-    tmp = malloc(sizeof (char) * contsrc + 1);
-    if(!tmp)
-        return (NULL);
-    while(src[contsrc])
+    while(src[cont])
     {
-        tmp[conttemp] = src[contsrc];
-        contsrc++;
+        cont++;
+    }
+    tmp = (char *)malloc(sizeof(char) * (cont +1));
+    if(!tmp)
+    {
+        return (NULL);
+    }
+    while(src[conttemp])
+    {
+        tmp[conttemp] = src[conttemp];
         conttemp++;
     }
     tmp[conttemp] = '\0';
@@ -23,3 +26,22 @@ char *ft_strdup(char *src)
 
 //recorre la cadena src, reserva memoria, la copia entera en otra cadena
 //le añade un null al final y la imprime
+
+// int main()
+// {
+//     char *original = "Hola, mundo!";
+//     char *copia = ft_strdup(original);
+
+//     if (copia)
+//     {
+//         printf("Original: %s\n", original);
+//         printf("Copia: %s\n", copia);
+//         free(copia);  // Liberar memoria
+//     }
+//     else
+//     {
+//         printf("Error en la asignación de memoria\n");
+//     }
+
+//     return 0;
+// }

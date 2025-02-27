@@ -1,27 +1,29 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   max.c                                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/24 09:42:05 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/08/20 18:23:40 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <stddef.h> // NULL
 
-int	max(int *tab, unsigned int len)
+int		max(int* tab, unsigned int len)
 {
-	static int	max;
-
-	if (len <= 0 || tab == NULL)
-		return (0);
-	len--;
-	max = tab[len];
-	while (len--)
-		if (tab[len] > max)
-			max = tab[len];
-	return (max);
+    int max;
+    unsigned int cont = 1;
+    if(len == 0 || tab == NULL)
+    {
+        return 0;
+    }
+    
+    max = tab[0];
+    while(cont < len)
+    {
+        if(tab[cont] > max)
+        {
+            max = tab[cont];
+        }
+        cont++;
+    }
+    return (max);
 }
+
+// int main()
+// {
+//     int arr[] = {3, 8, 2, 10, 6};
+//     printf("El máximo es: %d\n", max(arr, 5));  // Debe imprimir 10
+//     return 0;
+// }

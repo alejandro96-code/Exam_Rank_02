@@ -9,13 +9,12 @@ int	 main(int argc, char **argv)
 	{
 		while (argv[1][cont] == ' ' || argv[1][cont] == '\t')
 			cont++;
-
 		while (argv[1][cont])
 		{
 			if (argv[1][cont] == ' ' || argv[1][cont] == '\t')
 				new_space = 1;
 
-			if (!(argv[1][cont] == ' ' || argv[1][cont] == '\t'))
+			else
 			{
 				if (new_space)
 				{
