@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 int ft_atoi_base(const char *str, int str_base)
 {
     int cont = 0;

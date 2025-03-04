@@ -1,16 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   swap_bits.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: gicomlan <gicomlan@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/24 10:19:02 by gicomlan          #+#    #+#             */
-/*   Updated: 2024/07/24 10:19:07 by gicomlan         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-unsigned char	swap_bits(unsigned char octet)
+unsigned char swap_bits(unsigned char octet)
 {
-	return ((octet >> 4) | (octet << 4));
+    unsigned char left = (octet & 0xF0) >> 4;
+    unsigned char right = (octet & 0x0F) << 4;
+    return left | right;
 }

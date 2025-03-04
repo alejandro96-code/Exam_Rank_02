@@ -2,9 +2,10 @@
 
 void fill(char **tab, int x, int y, t_point size, char target)
 {
-    if( x < 0 || y < 0 || x >= size.x || y >= size.y || tab[y][x] != target
-    )
-        return 0;
+    if( x < 0 || y < 0 || x >= size.x || y >= size.y || tab[y][x] != target)
+	{
+		return 0;
+	}
     tab[y][x] = 'F';
     fill(tab, x+1, y, size, target);
     fill(tab, x-1, y, size, target);
