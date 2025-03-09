@@ -1,21 +1,23 @@
 int ft_atoi(const char *str)
 {
-    int resultado = 0;
+    int cont = 0;
     int sign = 1;
-    while(*str == ' ' || (*str >= 9 && *str <= 13))
-        *str++;
-    if(*str == '-' || *str == '+')
+    int result = 0;
+
+    while (str[cont] == ' ' || (str[cont] >= 9 && str[cont] <= 13))
+        cont++;
+    if (str[cont] == '-' || str[cont] == '+')
     {
-        if(*str == '-')
+        if (str[cont] == '-')
             sign = -1;
-        *str++;
+        cont++;
     }
-    while(*str >= '0' && *str <= '9')
+    while (str[cont] >= '0' && str[cont] <= '9')
     {
-        resultado = resultado * 10 + (*str - '0');
-        str++;
+        result = result * 10 + (str[cont] - '0');
+        cont++;
     }
-    return(sign * resultado);
+    return (result * sign);
 }
 
 int main() {

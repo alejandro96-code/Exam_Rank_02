@@ -2,23 +2,22 @@
 
 int		max(int* tab, unsigned int len)
 {
-    int max;
+    int maxNumber;
     unsigned int cont = 1;
-    if(len == 0 || tab == NULL)
-    {
+
+    if(len == 0 || tab == 0)
         return 0;
-    }
-    
-    max = tab[0];
-    while(cont < len)
+
+    maxNumber = tab[0];
+    while(cont < len )
     {
-        if(tab[cont] > max)
+        if(tab[cont] > maxNumber)
         {
-            max = tab[cont];
+            maxNumber = tab[cont];
         }
         cont++;
     }
-    return (max);
+    return (maxNumber);
 }
 
 // int main()

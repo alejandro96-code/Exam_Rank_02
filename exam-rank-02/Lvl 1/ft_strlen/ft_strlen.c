@@ -9,3 +9,10 @@ int	ft_strlen(char *str)
 		cont++;
 	return (cont);
 }
+
+// int main()
+// {
+//     char *cadena = "alejandro";
+//     printf("Longitud: %d\n", ft_strlen(cadena));
+//     return 0;
+// }
