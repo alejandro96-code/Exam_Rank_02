@@ -1,28 +1,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int main(int ac, char **av)
+int main (int argc, char **argv)
 {
-    if (ac == 3)
-    {
-        int number1 = atoi(av[1]);
-        int number2 = atoi(av[2]);
 
-		if (number1 < 0 || number2 < 0)
+    if(argc == 3)
+    {
+        int num1 = atoi(argv[1]);
+        int num2 = atoi(argv[2]);
+        
+        if(num1 < 0 || num2 < 0)
         {
             printf("\n");
             return 0;
         }
-
-        while (number2)
+        
+        while(num2)
         {
-            int temp = number2;
-            number2 = number1 % number2;
-            number1 = temp;
+            int temp = num2;
+            num2 = num1 % num2;
+            num1 = temp;
         }
-		printf("%d\n", number1);
+        printf("%d\n", num1);
     }
-	else
-    	printf("\n");
+    else
+        printf("\n");
     return 0;
 }

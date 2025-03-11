@@ -3,23 +3,15 @@
 #include <stdlib.h>
 
 
-unsigned char reverse_bits(unsigned char octet)
-{
-    unsigned char reversed = 0;
-    int cont = 8;
-    while(cont--)
-    {
-        reversed = (reversed << 1) | (octet & 1);
-        octet >>= 1;
-    }
-    return (reversed);
-}
+
+
 
 // int main (int argc, char **argv)
 // {
 //     int cont = 0;
 //     if(argc == 2)
 //     {
+
 //         while(argv[1][cont])
 //         {
 //             if(argv[1][cont] >= 'A' && argv[1][cont]  <= 'Z')
@@ -29,7 +21,7 @@ unsigned char reverse_bits(unsigned char octet)
 //             }
 //             write(1, &argv[1][cont], 1);
 //             cont++;
-//         }
+//         }<
 
 //     }
 //     write(1, "\n", 1);

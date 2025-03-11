@@ -1,9 +1,10 @@
-#include <stddef.h> // NULL
+#include <stddef.h>
+#include <stdio.h>
 
 int		max(int* tab, unsigned int len)
 {
-    int maxNumber;
     unsigned int cont = 1;
+    int maxNumber;
 
     if(len == 0 || tab == 0)
         return 0;
@@ -20,9 +21,9 @@ int		max(int* tab, unsigned int len)
     return (maxNumber);
 }
 
-// int main()
-// {
-//     int arr[] = {3, 8, 2, 10, 6};
-//     printf("El máximo es: %d\n", max(arr, 5));  // Debe imprimir 10
-//     return 0;
-// }
+int main()
+{
+    int arr[] = {3, 8, 2, -10, 9};
+    printf("%d\n", max(arr, 5));  // Debe imprimir 9
+    return 0;
+}
