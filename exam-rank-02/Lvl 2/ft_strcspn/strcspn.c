@@ -1,33 +1,36 @@
-#include <stdio.h>
+#include <unistd.h>
 
 size_t	ft_strcspn(const char *s, const char *reject)
 {
-    int contstr = 0;
-    int contrej;
+    size_t  cont_s = 0;
+    size_t  cont_r;
 
-    while(s[contstr])
+    while(s[cont_s])
     {
-        contrej = 0;
-        while(reject[contrej])
+        cont_r = 0;
+        while(reject[cont_r])
         {
-            if(s[contstr] == reject[contrej])
+            if(s[cont_s] == reject[cont_r])
             {
-                return(contstr);
+                return (cont_s);
             }
-            contrej++;
+            cont_r++;
         }
-        contstr++;
+        cont_s++;
     }
+    return (cont_s);
 }
 
-//buscar en reject cada caracter en la str y
-// devuelve el numero de caracteres cuando encuentra una
+// int main(void)
+// {
+//     const char str[] = "Hola Mundo";
+//     const char reject1[] = "aeiou";
+//     const char reject2[] = "xyz";
+//     const char reject3[] = "u";
 
-//Ej1:
-//Busca la h en "ael", no la encuentra
-//Busca la o en "ael", no la encuentra
-//Busca la l en "ael", la encuentra, y devuelve
-//el numero de caracteres que habia antes:
+//     printf("Primera ocurrencia de vocal en \"%s\": %zu\n", str, ft_strcspn(str, reject1));
+//     printf("Primera ocurrencia de 'xyz' en \"%s\": %zu\n", str, ft_strcspn(str, reject2));
+//     printf("Primera ocurrencia de 'M' en \"%s\": %zu\n", str, ft_strcspn(str, reject3));
 
-//Ej: "hola"  "ael" -> 2
-//Ej: "hola"  "aelh" -> 4
+//     return 0;
+// }

@@ -8,3 +8,13 @@ Reproduce el comportamiento de la función strcspn (man strcspn).
 Su función debe declararse de la siguiente manera:
 
 size_t	ft_strcspn(const char *s, const char *reject);
+
+compara cada caracter de s con cada caracter de reject
+y cuando encuentra una coincidencia
+devuelve en que posicion de s se encuentra.
+
+Si no encuentra devuelve la longitud entera.
+
+"Hola Mundo", "M"; ---> 5 
+"Hola Mundo", "aeiou"; ---> 2
+"Hola Mundo", "xyz"; ---> 10 

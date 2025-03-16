@@ -1,26 +1,34 @@
-char *ft_strrev(char *string)
+char *ft_strrev(char *str)
 {
-	int start_index;
-	int end_index;
-	char temporal;
-	
-	end_index = 0;
+    int cont_s = 0;
+    int cont_e = 0;
+    char temp;
+    
+    while(str[cont_e])
+        cont_e++;
+    
+    cont_e--;
 
-	while (string[end_index] != '\0')
-		end_index++;
-	
-	end_index--;
-
-	start_index = 0;
-	
-	while (end_index > start_index)
-	{
-		temporal = string[start_index];
-		string[start_index] = string[end_index];
-		string[end_index] = temporal;
-
-		end_index--;
-		start_index++;
-	}
-	return (string);
+    while(cont_e > cont_s)
+    {
+        temp = str[cont_s];
+        str[cont_s] = str[cont_e];
+        str[cont_e] = temp;
+        cont_e--;
+        cont_s++;
+    }
+    return (str);
 }
+
+// int main(void)
+// {
+//     char str1[] = "Hola";
+//     char str2[] = " HoLa  Mu4ndo!";
+//     char str3[] = "12345 678";
+
+//     printf("Original: %s | Reversa: %s\n", "Hola", ft_strrev(str1));
+//     printf("Original: %s | Reversa: %s\n", "Mundo!", ft_strrev(str2));
+//     printf("Original: %s | Reversa: %s\n", "12345", ft_strrev(str3));
+
+//     return 0;
+// }

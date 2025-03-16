@@ -4,38 +4,37 @@ int main(int argc, char **argv)
 {
     int contAC = 1;
     
-    if (argc == 1)
+    if (argc >= 2)
     {
-        write(1, "\n", 1);
-    }
-    
-    while (contAC < argc)
-    {
-        char *str = argv[contAC];
-        int cont = 0;
-
-        while (str[cont])
+        while (contAC < argc)
         {
-            if ((str[cont] >= 'a' && str[cont] <= 'z') || (str[cont] >= 'A' && str[cont] <= 'Z'))
+            char *str = argv[contAC];
+            int cont = 0;
+
+            while (str[cont])
             {
-                if (str[cont + 1] == ' ' || str[cont + 1] == '\t' || str[cont + 1] == '\0')
+                if ((str[cont] >= 'a' && str[cont] <= 'z') || (str[cont] >= 'A' && str[cont] <= 'Z'))
                 {
-                    if (str[cont] >= 'a' && str[cont] <= 'z')
+                    if (str[cont + 1] == ' ' || str[cont + 1] == '\t' || str[cont + 1] == '\0')
                     {
-                        str[cont] = str[cont] - 32;
+                        if (str[cont] >= 'a' && str[cont] <= 'z')
+                        {
+                            str[cont] = str[cont] - 32;
+                        }
+                    }
+                    else if (str[cont] >= 'A' && str[cont] <= 'Z')
+                    {
+                        str[cont] = str[cont] + 32;
                     }
                 }
-                else if (str[cont] >= 'A' && str[cont] <= 'Z')
-                {
-                    str[cont] = str[cont] + 32;
-                }
+                write(1, &str[cont], 1);
+                cont++;
             }
-            write(1, &str[cont], 1);
-            cont++;
+            write(1, "\n", 1);
+            contAC++;
         }
-        write(1, "\n", 1);
-        contAC++;
     }
+    write(1, "\n", 1);
 
     return 0;
 }

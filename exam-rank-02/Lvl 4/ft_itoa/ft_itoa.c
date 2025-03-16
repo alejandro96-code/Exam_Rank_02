@@ -1,5 +1,5 @@
-
-static int get_num_len(int nbr)
+#include <stdio.h>
+int get_num_len(int nbr)
 {
     int len = 1;
     if (nbr < 0)
@@ -45,16 +45,15 @@ char *ft_itoa(int nbr)
     return (str);
 }
 
-// int	main(void)
-// {
-// 	printf("0 -> %s\n", ft_itoa(0));
-// 	printf("1 -> %s\n", ft_itoa(1));
-// 	printf("42 -> %s\n", ft_itoa(42));
-// 	printf("1001 -> %s\n", ft_itoa(1001));
-// 	printf("0-> %s\n", ft_itoa(-0));
-// 	printf("-2-> %s\n", ft_itoa(-2));
-// 	printf("-24-> %s\n", ft_itoa(-24));
-// 	printf("-2147483648-> %s\n", ft_itoa(-2147483648));
-// 	printf("2147483647-> %s\n", ft_itoa(2147483647));
-// }
+int	main(void)
+{
+	printf("0 -> %s\n", ft_itoa(0));
+	printf("1 -> %s\n", ft_itoa(1));
+	printf("42 -> %s\n", ft_itoa(42));
+	printf("1001 -> %s\n", ft_itoa(1001));
+	printf("0-> %s\n", ft_itoa(-0));
+	printf("-2-> %s\n", ft_itoa(-2));
+	printf("-24-> %s\n", ft_itoa(-24));
+	printf("2147483647-> %s\n", ft_itoa(2147483647));
+}
 

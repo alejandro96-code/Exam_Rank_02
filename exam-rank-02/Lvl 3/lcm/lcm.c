@@ -12,7 +12,7 @@ unsigned int lcm(unsigned int a, unsigned int b)
 	{
 		if (multiple % a == 0 && multiple % b == 0)
 			return multiple;
-		multiple++;;
+		multiple++;
 	}
 }
 

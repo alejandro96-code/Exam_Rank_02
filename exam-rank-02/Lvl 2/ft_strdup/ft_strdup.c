@@ -3,14 +3,14 @@
 char *ft_strdup(char *src)
 {
     char *tmp;
-    int cont = 0;
+    int cont_s = 0;
     int conttemp = 0;
 
-    while(src[cont])
+    while(src[cont_s])
     {
-        cont++;
+        cont_s++;
     }
-    tmp = (char *)malloc(sizeof(char) * (cont +1));
+    tmp = (char *)malloc(sizeof(char) * (cont_s +1));
     if(!tmp)
     {
         return (NULL);
@@ -24,24 +24,35 @@ char *ft_strdup(char *src)
     return (tmp);
 }
 
-//recorre la cadena src, reserva memoria, la copia entera en otra cadena
-//le añade un null al final y la imprime
-
-// int main()
+// int main(void)
 // {
-//     char *original = "Hola, mundo!";
-//     char *copia = ft_strdup(original);
+//     char original1[] = "Hola Mundo";
+//     char original2[] = "42 Network";
+//     char original3[] = ""; // Cadena vacía
 
-//     if (copia)
-//     {
-//         printf("Original: %s\n", original);
-//         printf("Copia: %s\n", copia);
-//         free(copia);  // Liberar memoria
-//     }
+//     char *dup1 = ft_strdup(original1);
+//     char *dup2 = ft_strdup(original2);
+//     char *dup3 = ft_strdup(original3);
+
+//     if (dup1)
+//         printf("Original: \"%s\" | Duplicado: \"%s\"\n", original1, dup1);
 //     else
-//     {
-//         printf("Error en la asignación de memoria\n");
-//     }
+//         printf("Error al duplicar \"%s\"\n", original1);
+
+//     if (dup2)
+//         printf("Original: \"%s\" | Duplicado: \"%s\"\n", original2, dup2);
+//     else
+//         printf("Error al duplicar \"%s\"\n", original2);
+
+//     if (dup3)
+//         printf("Original: \"%s\" | Duplicado: \"%s\"\n", original3, dup3);
+//     else
+//         printf("Error al duplicar \"%s\"\n", original3);
+
+//     // Liberar memoria
+//     free(dup1);
+//     free(dup2);
+//     free(dup3);
 
 //     return 0;
 // }

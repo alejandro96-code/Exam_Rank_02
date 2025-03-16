@@ -1,5 +1,3 @@
-#include <stdlib.h>
-#include "list.h"
 
 void	ft_swap(int *a, int *b)
 {
@@ -12,22 +10,22 @@ void	ft_swap(int *a, int *b)
 
 void sort_int_tab(int *tab, unsigned int size)
 {
-    unsigned int index;
+    unsigned int cont;
     unsigned int bubble;
 
-    bubble = 0;
     if (size <= 1)
-        return;
+        return 0;
     
-    while (bubble < size)
+    bubble = size - 1;
+    while (bubble > 0)
     {
-        index = 0;
-        while (index < (size - 1))
+        cont = 0;
+        while (cont < bubble)
         {
-            if (tab[index] > tab[index + 1])
-                ft_swap(&tab[index], &tab[index + 1]);
-            index++;
+            if (tab[cont] > tab[cont + 1])
+                ft_swap(&tab[cont], &tab[cont + 1]);
+            cont++;
         }
-        bubble++;
+        bubble--;
     }
 }

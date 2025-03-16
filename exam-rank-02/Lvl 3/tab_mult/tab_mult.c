@@ -1,11 +1,12 @@
 #include <unistd.h>
 
-int ft_print_number(int number)
+int ft_print_number(int number_mult)
 {
     char str[10] = "0123456789";
-    if(number > 9)
-        ft_print_number(number / 10);
-    write(1, &str[number % 10], 1);
+    
+    if(number_mult > 9)
+        ft_print_number(number_mult / 10);
+    write(1, &str[number_mult % 10], 1);
     return 0;
 }
 
@@ -22,30 +23,27 @@ int ft_atoi(char *str)
 
 }
 
-int print_mult(int number)
+int main(int argc, char **argv)
 {
-    int mult_cont = 1;
-    int resultado;
-    while(mult_cont <= 9)
+    if (argc == 2)
     {
-        resultado = mult_cont * number;
-        ft_print_number(mult_cont);
-        write(1, " x ", 3);
-        ft_print_number(number);
-        write(1, " = ", 3);
-        ft_print_number(resultado);
-        write(1, "\n", 1);
-        mult_cont++;
-    }
-    return 0;
-}
+        int number_mult = ft_atoi(argv[1]);
+        int cont = 1;
+        int resultado;
 
-int	    main(int argc, char **argv)
-{
-    if(argc == 2)
-    {
-        int number = ft_atoi(argv[1]);
-        print_mult(number);
+        while (cont <= 9)
+        {
+            resultado = cont * number_mult;
+            ft_print_number(cont);
+            write(1, " x ", 3);
+            ft_print_number(number_mult);
+            write(1, " = ", 3);
+            ft_print_number(resultado);
+            write(1, "\n", 1);
+            cont++;
+        }
     }
-    write(1, "\n", 1);
+    else
+        write(1, "\n", 1);
+    return 0;
 }
