@@ -15,6 +15,7 @@ devuelve en que posicion de s se encuentra.
 
 Si no encuentra devuelve la longitud entera.
 
-"Hola Mundo", "M"; ---> 5 
+
 "Hola Mundo", "aeiou"; ---> 2
-"Hola Mundo", "xyz"; ---> 10 
+"Hola Mundo", "xyz"; ---> 10
+"Hola Mundo", "M"; ---> 5 

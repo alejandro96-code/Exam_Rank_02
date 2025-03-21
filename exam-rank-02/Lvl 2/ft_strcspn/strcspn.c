@@ -21,16 +21,16 @@ size_t	ft_strcspn(const char *s, const char *reject)
     return (cont_s);
 }
 
-// int main(void)
-// {
-//     const char str[] = "Hola Mundo";
-//     const char reject1[] = "aeiou";
-//     const char reject2[] = "xyz";
-//     const char reject3[] = "u";
+int main(void)
+{
+    const char str[] = "Hola Mundo";
+    const char reject1[] = "aeiou";
+    const char reject2[] = "xyz";
+    const char reject3[] = "M";
 
-//     printf("Primera ocurrencia de vocal en \"%s\": %zu\n", str, ft_strcspn(str, reject1));
-//     printf("Primera ocurrencia de 'xyz' en \"%s\": %zu\n", str, ft_strcspn(str, reject2));
-//     printf("Primera ocurrencia de 'M' en \"%s\": %zu\n", str, ft_strcspn(str, reject3));
+    printf("Primera ocurrencia de vocal en \"%s\": %zu\n", str, ft_strcspn(str, reject1));
+    printf("Primera ocurrencia de 'xyz' en \"%s\": %zu\n", str, ft_strcspn(str, reject2));
+    printf("Primera ocurrencia de 'M' en \"%s\": %zu\n", str, ft_strcspn(str, reject3));
 
-//     return 0;
-// }
+    return 0;
+}

@@ -20,15 +20,15 @@ char *ft_strrev(char *str)
     return (str);
 }
 
-// int main(void)
-// {
-//     char str1[] = "Hola";
-//     char str2[] = " HoLa  Mu4ndo!";
-//     char str3[] = "12345 678";
+int main(void)
+{
+    char str1[] = "Hola";
+    char str2[] = " HoLa  Mu4ndo!";
+    char str3[] = "12345 678";
 
-//     printf("Original: %s | Reversa: %s\n", "Hola", ft_strrev(str1));
-//     printf("Original: %s | Reversa: %s\n", "Mundo!", ft_strrev(str2));
-//     printf("Original: %s | Reversa: %s\n", "12345", ft_strrev(str3));
+    printf("Original: %s | Reversa: %s\n", "Hola", ft_strrev(str1));
+    printf("Original: %s | Reversa: %s\n", " HoLa  Mu4ndo!", ft_strrev(str2));
+    printf("Original: %s | Reversa: %s\n", "12345 678", ft_strrev(str3));
 
-//     return 0;
-// }
+    return 0;
+}
