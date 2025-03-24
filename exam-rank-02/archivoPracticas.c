@@ -2,26 +2,38 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-char *ft_strrev(char *str)
+int main (int argc, char **argv)
 {
-    size_t cont_s = 0;
-    size_t cont_e = 0;
-    char temp;
-
-    while(str[cont_e])
+    int cont_argc = 1;
+    
+    if(argc >= 2)
     {
-        cont_e++;
+        while(cont_argc < argc)
+        {
+            char *str = argv[cont_argc];
+            int cont = 0;
+            int f_word = 1;
+            while(str[cont])
+            {
+                if(f_word == 1 && str[cont] >= 'a' && str[cont] <= 'z')
+                {
+                    str[cont] = str[cont] -32;
+                    f_word == 0;
+                }
+                else if (f_word == 0 && str[cont] >= 'A' && str[cont] <= 'Z')
+                {
+                    str[cont] = str[cont] +32;
+                }
+                else if(str[cont] == ' ' || str[cont] == '\t')
+                {
+                    f_word == 1;
+                }
+                write(1, &str[cont], 1);
+                cont++;
+            }
+        }
     }
-    cont_e--;
-    while(cont_e > cont_s)
-    {
-        temp = str[cont_s];
-        str[cont_s] = str[cont_e];
-        str[cont_e] = temp;
-        cont_e--;
-        cont_s++;
-    }
-    return (str);
+    write(1, "\n", 1);
 }
 
 // int main (int argc, char **argv)
